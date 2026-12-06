@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7-Agent Market Desk</title>
+<style>
+:root{--bg:#EDF0F4;--card:#fff;--ink:#172033;--mute:#5B6678;--line:#D5DBE5;--bull:#0E8A66;--bear:#C23B33;--trap:#B5780F;--acc:#2A3F7A}
+@media(prefers-color-scheme:dark){:root{--bg:#12161F;--card:#1B212D;--ink:#E7EBF2;--mute:#95A0B3;--line:#2D3647;--bull:#35C79A;--bear:#F07A72;--trap:#E0A63A;--acc:#8FA7E8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}.w{max-width:960px;margin:auto;padding:20px 16px 48px}
+h1{margin:0 0 4px;font-size:26px}.m{color:var(--mute)}.g{display:grid;gap:14px;grid-template-columns:1fr;margin-top:14px}@media(min-width:860px){.g{grid-template-columns:1fr 1fr}.f{grid-column:1/-1}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.f{border:2px solid var(--acc)}.big{font-size:30px;font-weight:800;margin:4px 0}
+.v{font-weight:800}.bull{color:var(--bull)}.bear{color:var(--bear)}.neu{color:var(--mute)}.trap{color:var(--trap)}ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:13.5px}
+.bt{display:block;width:100%;background:var(--acc);color:#fff;padding:11px;border:0;border-radius:8px;text-decoration:none;font:600 15px system-ui;text-align:center;margin-top:8px;cursor:pointer}.bt.s{background:none;color:var(--acc);border:1px solid var(--acc)}
+input{width:100%;padding:9px;margin-top:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}.br{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.e{color:var(--bear)}
+</style></head><body><div class="w"><h1>7-Agent Market Desk</h1><p class="m" id="t"></p><div id="o"></div></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=-100,b=100)=>Math.max(a,Math.min(b,x)),esc=s=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+const lab=(s,a,b)=>s>=25?[a,'bull']:s<=-25?[b,'bear']:['Neutral','neu'];
+const BULL=['rally','rise','gain','surge','upgrade','positive','inflow','rate cut','record high','strong','beat','jump','ease'],BEAR=['fall','drop','crash','selling','outflow','downgrade','negative','weak','miss','war','hike','slump','fear','tension','plunge'];
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function read(c){const n=c.length,H=[],L=[];
+for(let i=3;i<n-3;i++){const w=c.slice(i-3,i+4);if(c[i].h===Math.max(...w.map(x=>x.h)))H.push([i,c[i].h]);if(c[i].l===Math.min(...w.map(x=>x.l)))L.push([i,c[i].l])}
+let trend=1;if(H.length>1&&L.length>1){const a=H.at(-1)[1],b=H.at(-2)[1],x=L.at(-1)[1],y=L.at(-2)[1];trend=a>b&&x>y?0:a<b&&x<y?2:1}
+const last=c[n-1].c,bos=H.length&&last>H.at(-1)[1]?0:L.length&&last<L.at(-1)[1]?2:1,rec=c.slice(-12),oh=H.filter(h=>h[0]<n-12),ol=L.filter(l=>l[0]<n-12);
+let sw=1;if(oh.length&&rec.some(x=>x.h>oh.at(-1)[1])&&last<oh.at(-1)[1])sw=2;else if(ol.length&&rec.some(x=>x.l<ol.at(-1)[1])&&last>ol.at(-1)[1])sw=0;
+const day=c.filter(x=>x.t.slice(0,10)===c[n-1].t.slice(0,10)),avg=mean(day.map(x=>(x.h+x.l+x.c)/3)),rg=xs=>mean(xs.map(x=>x.h-x.l));
+const mv=last>=c[n-13].c?0:1,vol=rg(c.slice(-3))>=1.3*rg(day)?0:1,pr=c.slice(-30,-6),back=Math.min(...pr.map(x=>x.l))<=last&&last<=Math.max(...pr.map(x=>x.h))?0:1;
+const hi=H.length?H.at(-1)[1]:last,lo=L.length?L.at(-1)[1]:last,rt=hi<=lo?0:(mv==0?(hi-last):(last-lo))/(hi-lo);
+return{trend,bos,sw,vw:last>=avg?0:1,mv,vol,back,ret:rt<.5?0:rt<.7?1:2,last:last.toFixed(1)}}
+function analyze(d){const ag=[],A=(t,l,s,x,f=[])=>ag.push({t,l:l[0],c:l[1],s:Math.round(s),x,f});let ns=0;
+for(const h of d.news){const l=h.toLowerCase(),b=BULL.some(w=>l.includes(w)),r=BEAR.some(w=>l.includes(w));ns+=b&&!r?1:r&&!b?-1:0}
+const nws=cl(ns*12);A('News',lab(nws,'Bullish news','Bearish news'),nws,`${d.news.length} headlines scanned.`,d.news.slice(0,3));
+const pc=d.pcr??1,ad=(d.adv||0)+(d.dec||0),vx=d.vix??15,ba=d.bavg??0;
+const mkt=cl((ad?(d.adv-d.dec)/ad*50:0)+ba*25+(vx>18?-10:vx<13?5:0)+(pc>1.2?10:pc<.7?-10:0));
+A('Market scan',lab(mkt,'Strong buying','Strong selling'),mkt,`Advances ${d.adv??'?'}, declines ${d.dec??'?'}, big banks avg ${ba.toFixed(2)}%, VIX ${vx}, PCR ${pc}.`);
+const rn=read(d.nifty),rb=read(d.bank),tn=[25,0,-25][rn.trend],tb=[25,0,-25][rb.trend];
+const ch=cl(tn+tb+[15,-15][rn.vw]+[20,0,-20][rb.bos]+[10,0,-10][rb.sw]);
+A('Chart',lab(ch,'Bullish chart','Bearish chart'),ch,`Nifty ${rn.last}, Bank Nifty ${rb.last}. Trend, average price, structure break and sweep from 5-minute candles.`);
+const fl=[],{fii,dii,fut}=d;
+if(!ad)fl.push('Advance/decline missing: market scan not trusted');if(d.vix==null||vx<8||vx>45)fl.push('India VIX missing or wrong');
+if(fii==null||fut==null)fl.push('FII data missing (NSE did not answer)');if(Math.abs(nws)<15)fl.push('News is weak: treated as neutral');if(tn*tb<0)fl.push('Nifty and Bank Nifty trends disagree');
+const fs=(fii!=null?cl(fii/50,-40,40):0)+(fut!=null?cl((fut-50)*.6,-30,30):0)+(dii!=null?cl(dii/150,-10,10):0);
+const sig=[Math.abs(nws)<15?0:nws,mkt,ch,fs].filter(x=>Math.abs(x)>=15),up=sig.filter(x=>x>0).length,dn=sig.length-up,agree=sig.length?Math.max(up,dn)/sig.length:0;
+const conf=cl(agree-fl.filter(f=>!f.includes('weak')).length*.15,.2,1);if(sig.length&&agree<1)fl.push(`Signals split: ${up} bullish, ${dn} bearish`);
+A('Validator',[conf>=.75?'Details agree':conf>=.5?'Mixed details':'Doubtful details',conf>=.75?'bull':conf>=.5?'trap':'bear'],(up-dn)*25,`Trust level ${Math.round(conf*100)}%.`,fl);
+const st=lab(fs,'FII is buying','FII is selling');A('FII view',st,fs,`FII cash ${fii??'?'} Cr, DII cash ${dii??'?'} Cr, FII futures long ${fut??'?'}%.`+(fs*(ch+mkt)>=0||Math.abs(fs)<25?'':' FII goes against the chart and market.'));
+const tot=(ch*.35+mkt*.2+fs*.3+(Math.abs(nws)<15?0:nws)*.15)*(.6+.4*conf),side=tot>=20?1:tot<=-20?-1:0;
+A('Trade side',side>0?['Buy side (CE)','bull']:side<0?['Sell side (PE)','bear']:['No clear side','neu'],tot,'Chart 35%, FII 30%, market 20%, news 15%, scaled by validator trust.');
+const mv=rb.mv==0?1:-1,ts=(rb.vol==1?25:0)+(rb.back==0?30:0)+(rb.ret==2?20:rb.ret==1?8:0)+((mv>0&&rb.sw==2)||(mv<0&&rb.sw==0)?25:0)+(fs*mv<0&&Math.abs(fs)>=15?10:0);
+let kind='Unclear',dr=0;if(ts>=55){kind='Trap';dr=-mv}else if(rb.ret==0&&rb.vol==0&&rb.back==1&&fs*mv>=0){kind='Correction';dr=mv}
+A('Trap or correction',[kind=='Trap'?'Trap move':kind=='Correction'?'Healthy correction':'Unclear','trap'],kind=='Trap'?-mv*ts:kind=='Correction'?mv*40:0,`Last move ${mv>0?'up':'down'}. Trap score ${ts}/100.`);
+const fin=dr&&(side==dr||side==0)?dr:0;
+return{ag,fin:{call:fin>0?'Buy side: look for Call (CE)':fin<0?'Sell side: look for Put (PE)':'Wait, no trade',c:fin>0?'bull':fin<0?'bear':'neu',conf:fin?Math.round(cl(conf*60+Math.min(Math.abs(tot),40),0,95)):0,kind,fii:st[0],
+note:fin?'Agent 6 and Agent 7 agree. Confirm on your chart and keep your stop-loss.':'Agent 6 and Agent 7 disagree or proof is weak. Waiting protects capital.'}}}
+// ---- session ----
+const S=()=>{try{return JSON.parse(localStorage.getItem('sess'))}catch{return null}};
+const today=()=>new Date().toDateString();
+function save(o){localStorage.setItem('sess',JSON.stringify({...o,d:today()}))}
+const h=new URLSearchParams(location.hash.slice(1));
+if(h.get('token')){save({broker:h.get('broker'),token:h.get('token')});history.replaceState(null,'',location.pathname)}
+let err=h.get('error');if(err){history.replaceState(null,'',location.pathname)}
+function loginView(msg){$('t').textContent='Choose your broker once a day. Everything else runs by itself.';
+$('o').innerHTML=(msg?`<p class="e">${esc(msg)}</p>`:'')+`<div class="br"><div class="c"><b>Zerodha Kite</b><a class="bt" href="/api/auth?broker=kite">Log in with Kite</a></div>
+<div class="c"><b>Fyers</b><a class="bt" href="/api/auth?broker=fyers">Log in with Fyers</a></div>
+<div class="c"><b>Angel One</b><input id="ac" placeholder="Client code"><input id="ap" type="password" placeholder="PIN"><input id="at" placeholder="6-digit TOTP" inputmode="numeric"><button class="bt" id="ab">Log in with Angel One</button></div>
+<div class="c"><b>Dhan</b><input id="dc" placeholder="Client ID"><input id="dt" type="password" placeholder="Access token from Dhan"><button class="bt" id="db">Connect Dhan</button></div>
+<div class="c"><b>No broker</b><p class="m">Uses free delayed chart data.</p><button class="bt s" id="nb">Run without broker</button></div></div>`;
+$('ab').onclick=async()=>{const r=await fetch('/api/auth',{method:'POST',body:JSON.stringify({client:$('ac').value,pin:$('ap').value,totp:$('at').value})}).then(r=>r.json());r.token?(save({broker:'angel',token:r.token}),run()):loginView(r.error)};
+$('db').onclick=()=>{save({broker:'dhan',token:$('dt').value.trim(),client:$('dc').value.trim()});run()};
+$('nb').onclick=()=>{save({broker:'none'});run()}}
+async function run(){const s=S();if(!s||s.d!==today()&&s.broker!=='dhan'){return loginView(err)}
+$('t').textContent='Agents are working...';
+try{const d=await fetch('/api/data',{method:'POST',body:JSON.stringify(s)}).then(r=>r.json());if(!d.nifty)throw new Error(d.errorMessage||'No data');
+const r=analyze(d),f=r.fin;
+$('t').innerHTML=`Updated ${new Date().toLocaleTimeString()}. Chart data: ${esc(d.src)}. Refreshes every 5 minutes while this page is open. <a href="#" id="lo">Log out</a>`;
+$('o').innerHTML='<div class="g">'+`<div class="c f"><div class="m">Final result (Agent 7)</div><div class="big ${f.c}">${f.call}</div><div>${f.conf?'Confidence '+f.conf+'%. ':''}Market read: <b>${f.kind}</b>. ${f.fii}.</div><p class="m">${f.note}</p>${d.warn.map(w=>`<p class="e">${esc(w)}</p>`).join('')}</div>`+
+r.ag.map((a,i)=>`<div class="c"><b>Agent ${i+1}: ${a.t}</b><div class="v ${a.c}">${a.l} (${a.s>0?'+':''}${a.s})</div><div>${esc(a.x)}</div>${a.f.length?'<ul>'+a.f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}</div>`).join('')+'</div>';
+$('lo').onclick=e=>{e.preventDefault();localStorage.removeItem('sess');loginView()}}catch(e){loginView('Could not load data: '+e.message+'. Please log in again.')}}
+run();setInterval(()=>{if(S())run()},300000);
+</script></body></html>
