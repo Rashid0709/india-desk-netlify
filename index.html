@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060A14"><title>7-Agent Market Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060A14;--c1:rgba(255,255,255,.055);--bd:rgba(255,255,255,.1);--ink:#EAF0FF;--mute:#8A97B5;--bull:#2EE59D;--bear:#FF5C7A;--trap:#F5C451;--acc:#6C7BFF;--acc2:#22D3EE;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;min-height:100vh;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.33;z-index:-1;animation:fl 14s ease-in-out infinite alternate}
+body::before{background:#4F46E5;top:-120px;left:-100px}body::after{background:#0891B2;bottom:-140px;right:-100px;animation-delay:-6s}
+@keyframes fl{to{transform:translate(60px,40px)}}
+.w{max-width:1000px;margin:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.brand b{font-size:20px;font-weight:800;letter-spacing:.01em;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand span{display:block;font-size:12px;color:var(--mute)}
+.pill{font-size:12px;padding:5px 11px;border-radius:99px;border:1px solid var(--bd);color:var(--mute);white-space:nowrap}
+.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bull);margin-right:6px;animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.25}}
+.row{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:99px;border:1px solid var(--bd);background:var(--c1);color:var(--ink);font-weight:600;font-size:13.5px;font-family:inherit;cursor:pointer}
+.chip.on{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;color:#04101c}
+.tk{flex:none;padding:7px 12px;border-radius:12px;background:var(--c1);border:1px solid var(--bd);font-size:12.5px}.tk b{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.card{background:var(--c1);border:1px solid var(--bd);border-radius:18px;padding:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.g{display:grid;gap:12px}.g2{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(min-width:800px){.hero{grid-template-columns:1fr 1.15fr}.g3{grid-template-columns:repeat(3,1fr)!important}}.g3{display:grid;gap:12px;grid-template-columns:1fr}
+.lbl{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.px{font-size:32px;font-weight:800;letter-spacing:-.02em}.px small{font-size:15px;margin-left:6px}
+.gauge{width:100%;max-width:300px;display:block;margin:8px auto 0}
+.verdict{font-size:26px;font-weight:800;text-align:center;line-height:1.2;margin-top:4px}
+.sm{text-align:center;color:var(--mute);font-size:13.5px;margin-top:4px}.m{color:var(--mute);font-size:13.5px}
+.bull{color:var(--bull)}.bear{color:var(--bear)}.neu{color:var(--mute)}.trap{color:var(--trap)}
+.stat b{display:block;font-size:21px;font-weight:800;margin-top:2px}.stat small{color:var(--mute);font-size:12px}
+.bar{height:8px;border-radius:5px;background:rgba(255,255,255,.1);position:relative;margin:8px 0;overflow:hidden}.bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--mute)}
+.bar i{position:absolute;top:0;bottom:0;border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:currentColor}
+.mini{display:flex;flex-wrap:wrap;gap:8px}.mini span{font-size:12.5px;padding:6px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--c1)}
+.ag .num{float:right;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04101c}
+.ag h3{font-size:16px}.ag ul,.fl{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:13.5px}
+.cs{width:100%;height:auto;display:block;background:rgba(0,0,0,.25);border-radius:12px}
+.nw{padding:11px 0;border-bottom:1px solid var(--bd);display:flex;gap:10px;align-items:flex-start}.nw:last-child{border:0}.tag{flex:none;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;border:1px solid currentColor}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(8,12,24,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--bd)}
+.nav button{flex:1;max-width:110px;background:none;border:0;color:var(--mute);font-family:inherit;font-size:11.5px;font-weight:600;padding:6px 0;border-radius:12px;cursor:pointer}.nav button b{display:block;font-size:19px;line-height:1.1}
+.nav button.on{color:var(--ink);background:rgba(108,123,255,.2)}
+.btn{display:block;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#04101c;font-weight:800;padding:12px;border:0;border-radius:12px;text-decoration:none;text-align:center;font-size:15px;font-family:inherit;margin-top:10px;cursor:pointer}.btn.s{background:none;border:1px solid var(--bd);color:var(--ink)}
+input{width:100%;padding:11px;margin-top:8px;border:1px solid var(--bd);border-radius:10px;background:rgba(0,0,0,.3);color:var(--ink);font:inherit}
+.e{color:var(--bear);font-size:13.5px;margin-top:8px}.sk{height:150px;border-radius:18px;background:linear-gradient(90deg,var(--c1),rgba(255,255,255,.12),var(--c1));background-size:200% 100%;animation:sh 1.3s infinite}@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.flow{stroke-width:2;stroke-dasharray:4 6;animation:fd 1.1s linear infinite;opacity:.8}@keyframes fd{to{stroke-dashoffset:-20}}
+.ring{fill:none;stroke:rgba(108,123,255,.45);stroke-width:1.5;stroke-dasharray:2 9;animation:rot 40s linear infinite;transform-origin:160px 150px}@keyframes rot{to{transform:rotate(360deg)}}
+.core{animation:cp 2.4s ease-in-out infinite;transform-origin:160px 150px}@keyframes cp{50%{transform:scale(1.07)}}
+.node{cursor:pointer;animation:fi .6s both}.node:hover circle{stroke-width:4}@keyframes fi{from{opacity:0}}
+.rx{width:100%;max-width:380px;display:block;margin:auto}
+.con{background:#050810;border:1px solid var(--bd);border-radius:12px;font:12.5px/1.65 ui-monospace,Consolas,monospace;padding:10px;height:176px;overflow:auto;color:#9FB0D8;margin-top:10px}
+.ln{cursor:pointer;animation:fi .3s both}.ln b{color:var(--acc2)}.ln:hover{color:#fff}
+.hp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hp span{font-size:11.5px;padding:4px 9px;border-radius:99px;border:1px solid var(--bd);color:var(--mute)}.hp i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--bull)}.hp .w i{background:var(--trap)}.hp .x i{background:var(--bear)}
+.gate{border-width:2px}.gate.red{border-color:var(--bear);background:rgba(255,92,122,.1)}.gate.amb{border-color:var(--trap);background:rgba(245,196,81,.09)}.gate.grn{border-color:var(--bull);background:rgba(46,229,157,.09)}.gate.cl{border-color:var(--bd)}
+.gt{font-size:21px;font-weight:800;margin:2px 0}.gate ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--mute)}
+.dr{position:fixed;inset:0;z-index:20;display:none}.dr.on{display:block}.dr .bg{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.dr .sh{position:absolute;left:0;right:0;bottom:0;max-height:90vh;overflow:auto;background:#0C1326;border:1px solid var(--bd);border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));animation:sl .35s both}
+@media(min-width:800px){.dr .sh{max-width:580px;margin:auto;left:0;right:0}}@keyframes sl{from{transform:translateY(50px);opacity:0}}
+.say{background:rgba(108,123,255,.14);border:1px solid rgba(108,123,255,.35);border-radius:14px 14px 14px 4px;padding:12px 14px;margin:10px 0;font-size:15px}
+.tb{width:100%;border-collapse:collapse;margin:6px 0 10px}.tb td{padding:7px 0;border-bottom:1px solid var(--bd);font-size:14px}.tb td:last-child{text-align:right;font-weight:700}
+.xx{float:right;background:var(--c1);border:1px solid var(--bd);color:var(--ink);border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
+.pn{display:flex;gap:8px;margin-top:14px}.pn button{flex:1}.ag{cursor:pointer}.tap{font-size:12px;color:var(--acc2);margin-top:6px;font-weight:600}
+.fld{display:grid;gap:10px;grid-template-columns:1fr 1fr}.fld label{font-size:12px;color:var(--mute)}.big2{font-size:26px;font-weight:800}
+ol.ru{padding-left:20px;color:var(--mute);font-size:14px;display:grid;gap:5px}ol.ru b{color:var(--ink)}
+</style></head><body><div class="w">
+<div class="top"><div class="brand"><b>7-AGENT DESK</b><span>Indian market · automatic analysis</span></div><div class="pill" id="live"></div></div>
+<div class="row" id="idx"></div><div class="row" id="tick"></div><main class="g" id="view"></main></div>
+<div class="dr" id="dr"></div><nav class="nav" id="nav"></nav>
+<script>
+const lab=(s,a,b)=>s>=25?[a,'bull']:s<=-25?[b,'bear']:['Neutral','neu'];
+const BULL=['rally','rise','gain','surge','upgrade','positive','inflow','rate cut','record high','strong','beat','jump','ease'],BEAR=['fall','drop','crash','selling','outflow','downgrade','negative','weak','miss','war','hike','slump','fear','tension','plunge'];
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function read(c){const n=c.length,H=[],L=[];
+for(let i=3;i<n-3;i++){const w=c.slice(i-3,i+4);if(c[i].h===Math.max(...w.map(x=>x.h)))H.push([i,c[i].h]);if(c[i].l===Math.min(...w.map(x=>x.l)))L.push([i,c[i].l])}
+let trend=1;if(H.length>1&&L.length>1){const a=H.at(-1)[1],b=H.at(-2)[1],x=L.at(-1)[1],y=L.at(-2)[1];trend=a>b&&x>y?0:a<b&&x<y?2:1}
+const last=c[n-1].c,bos=H.length&&last>H.at(-1)[1]?0:L.length&&last<L.at(-1)[1]?2:1,rec=c.slice(-12),oh=H.filter(h=>h[0]<n-12),ol=L.filter(l=>l[0]<n-12);
+let sw=1;if(oh.length&&rec.some(x=>x.h>oh.at(-1)[1])&&last<oh.at(-1)[1])sw=2;else if(ol.length&&rec.some(x=>x.l<ol.at(-1)[1])&&last>ol.at(-1)[1])sw=0;
+const day=c.filter(x=>x.t.slice(0,10)===c[n-1].t.slice(0,10)),avg=mean(day.map(x=>(x.h+x.l+x.c)/3)),rg=xs=>mean(xs.map(x=>x.h-x.l));
+const mv=last>=c[n-13].c?0:1,vol=rg(c.slice(-3))>=1.3*rg(day)?0:1,pr=c.slice(-30,-6),back=Math.min(...pr.map(x=>x.l))<=last&&last<=Math.max(...pr.map(x=>x.h))?0:1;
+const hi=H.length?H.at(-1)[1]:last,lo=L.length?L.at(-1)[1]:last,rt=hi<=lo?0:(mv==0?(hi-last):(last-lo))/(hi-lo);
+return{trend,bos,sw,vw:last>=avg?0:1,mv,vol,back,ret:rt<.5?0:rt<.7?1:2,last:last.toFixed(1)}}
+function analyze(d){const ag=[],A=(t,l,s,x,f=[])=>ag.push({t,l:l[0],c:l[1],s:Math.round(s),x,f});let ns=0;
+for(const h of d.news){const l=h.toLowerCase(),b=BULL.some(w=>l.includes(w)),r=BEAR.some(w=>l.includes(w));ns+=b&&!r?1:r&&!b?-1:0}
+const nws=cl(ns*12);A('News',lab(nws,'Bullish news','Bearish news'),nws,`${d.news.length} headlines scanned.`,d.news.slice(0,3));
+const pc=d.pcr??1,ad=(d.adv||0)+(d.dec||0),vx=d.vix??15,ba=d.bavg??0;
+const mkt=cl((ad?(d.adv-d.dec)/ad*50:0)+ba*25+(vx>18?-10:vx<13?5:0)+(pc>1.2?10:pc<.7?-10:0));
+A('Market scan',lab(mkt,'Strong buying','Strong selling'),mkt,`Advances ${d.adv??'?'}, declines ${d.dec??'?'}, big banks avg ${ba.toFixed(2)}%, VIX ${vx}, PCR ${pc}.`);
+const rn=read(d.nifty),rb=read(d.sel||d.bank),tn=[25,0,-25][rn.trend],tb=[25,0,-25][rb.trend];
+const ch=cl(tn+tb+[15,-15][rn.vw]+[20,0,-20][rb.bos]+[10,0,-10][rb.sw]);
+A('Chart',lab(ch,'Bullish chart','Bearish chart'),ch,`Nifty ${rn.last}, ${d.selName||'Bank Nifty'} ${rb.last}. Trend, average price, structure break and sweep from 5-minute candles.`);
+const fl=[],{fii,dii,fut}=d;
+if(!ad)fl.push('Advance/decline missing: market scan not trusted');if(d.vix==null||vx<8||vx>45)fl.push('India VIX missing or wrong');
+if(fii==null||fut==null)fl.push('FII data missing (NSE did not answer)');if(Math.abs(nws)<15)fl.push('News is weak: treated as neutral');if(tn*tb<0)fl.push('Nifty and Bank Nifty trends disagree');
+const fs=(fii!=null?cl(fii/50,-40,40):0)+(fut!=null?cl((fut-50)*.6,-30,30):0)+(dii!=null?cl(dii/150,-10,10):0);
+const sig=[Math.abs(nws)<15?0:nws,mkt,ch,fs].filter(x=>Math.abs(x)>=15),up=sig.filter(x=>x>0).length,dn=sig.length-up,agree=sig.length?Math.max(up,dn)/sig.length:0;
+const conf=cl(agree-fl.filter(f=>!f.includes('weak')).length*.15,.2,1);if(sig.length&&agree<1)fl.push(`Signals split: ${up} bullish, ${dn} bearish`);
+A('Validator',[conf>=.75?'Details agree':conf>=.5?'Mixed details':'Doubtful details',conf>=.75?'bull':conf>=.5?'trap':'bear'],(up-dn)*25,`Trust level ${Math.round(conf*100)}%.`,fl);
+const st=lab(fs,'FII is buying','FII is selling');A('FII view',st,fs,`FII cash ${fii??'?'} Cr, DII cash ${dii??'?'} Cr, FII futures long ${fut??'?'}%.`+(fs*(ch+mkt)>=0||Math.abs(fs)<25?'':' FII goes against the chart and market.'));
+const tot=(ch*.35+mkt*.2+fs*.3+(Math.abs(nws)<15?0:nws)*.15)*(.6+.4*conf),side=tot>=20?1:tot<=-20?-1:0;
+A('Trade side',side>0?['Buy side (CE)','bull']:side<0?['Sell side (PE)','bear']:['No clear side','neu'],tot,'Chart 35%, FII 30%, market 20%, news 15%, scaled by validator trust.');
+const mv=rb.mv==0?1:-1,ts=(rb.vol==1?25:0)+(rb.back==0?30:0)+(rb.ret==2?20:rb.ret==1?8:0)+((mv>0&&rb.sw==2)||(mv<0&&rb.sw==0)?25:0)+(fs*mv<0&&Math.abs(fs)>=15?10:0);
+let kind='Unclear',dr=0;if(ts>=55){kind='Trap';dr=-mv}else if(rb.ret==0&&rb.vol==0&&rb.back==1&&fs*mv>=0){kind='Correction';dr=mv}
+A('Trap or correction',[kind=='Trap'?'Trap move':kind=='Correction'?'Healthy correction':'Unclear','trap'],kind=='Trap'?-mv*ts:kind=='Correction'?mv*40:0,`Last move ${mv>0?'up':'down'}. Trap score ${ts}/100.`);
+const fin=dr&&(side==dr||side==0)?dr:0;
+return{tot,ag,fin:{call:fin>0?'Buy side: look for Call (CE)':fin<0?'Sell side: look for Put (PE)':'Wait, no trade',c:fin>0?'bull':fin<0?'bear':'neu',conf:fin?Math.round(cl(conf*60+Math.min(Math.abs(tot),40),0,95)):0,kind,fii:st[0],
+note:fin?'Agent 6 and Agent 7 agree. Confirm on your chart and keep your stop-loss.':'Agent 6 and Agent 7 disagree or proof is weak. Waiting protects capital.'}}}
+const SN=['News','Market','Chart','Check','FII','Side','Trap?'];
+const HOW=['Counts positive and negative words in headlines (rally, gain, fall, selling…). Every net headline moves the score by 12 points.','Adds the advance/decline ratio, the average move of 5 big banks, VIX (fear) and PCR (put/call balance) into one score.','Finds recent swing highs and lows on 5-minute candles, then checks trend, price vs day average, structure break and liquidity sweep.','Checks the other agents for missing data, wrong values and disagreement. More agreement means more trust. Low trust lowers the final score.','Adds FII cash flow, FII index-futures long share and DII cash into one score. It shows what the big money is doing.','Mixes chart 35%, FII 30%, market 20% and news 15%, then scales by trust. Above +20 is buy side, below −20 is sell side.','Scores trap signs: weak move, price back inside the old range, deep pullback, a sweep against the move, FII on the other side. 55 or more means trap.'];
+const MEANS=['News moves prices for minutes, not hours. Never trade one headline.','When the broad market is selling, even good-looking setups fail more often.','Trade with structure. A break with no follow-through is where most traders get trapped.','If trust is low, skip the trade. Most losses come from acting on weak or conflicting information.','Going against heavy FII buying or selling is a common way capital disappears.','This is only a direction. Position size and stop-loss decide whether you survive.','A trap means the obvious move is bait. Waiting for confirmation saves capital.'];
+function explain(d,r){const rn=read(d.nifty),rb=read(d.sel||d.bank),B=[],R=[],a=r.ag;
+d.news.forEach(h=>{const l=h.toLowerCase(),b=BULL.some(w=>l.includes(w)),x=BEAR.some(w=>l.includes(w));if(b&&!x)B.push(h);else if(x&&!b)R.push(h)});
+const T=['an uptrend (higher highs, higher lows)','a sideways range','a downtrend (lower highs, lower lows)'],BO=['broke above the last swing high','has not broken a swing level','broke below the last swing low'],SW=['swept the lows and came back up','no liquidity sweep','swept the highs and fell back'],vx=d.vix??15,ba=d.bavg??0,tr=(a[3].x.match(/(\d+)%/)||[])[1],ts=(a[6].x.match(/(\d+)\/100/)||[])[1];
+const cr=v=>v==null?'not available':(v<0?'sold ₹':'bought ₹')+fmt(Math.abs(v))+' Cr',mv=rb.mv?'down':'up';
+return [
+{say:`I read ${d.news.length} headlines: ${B.length} positive and ${R.length} negative. So the news mood is ${a[0].l.toLowerCase()}.`,rows:[['Headlines read',d.news.length],['Positive',B.length],['Negative',R.length],['Score',a[0].s]],list:R.slice(0,2).concat(B.slice(0,2))},
+{say:`In Nifty 50, ${d.adv??'?'} stocks are up and ${d.dec??'?'} are down. Big banks moved ${ba.toFixed(2)}% on average. VIX is ${vx} (${vx>18?'high fear':vx<13?'very calm':'normal'}). Overall: ${a[1].l.toLowerCase()}.`,rows:[['Advances',d.adv??'–'],['Declines',d.dec??'–'],['Big 5 banks',ba.toFixed(2)+'%'],['India VIX',vx],['PCR',d.pcr??'–']]},
+{say:`${nm()} is in ${T[rb.trend]} and Nifty is in ${T[rn.trend]}. Price is ${rb.vw?'below':'above'} the day average. It ${BO[rb.bos]}, and it ${SW[rb.sw]}.`,rows:[[nm()+' trend',['Up','Range','Down'][rb.trend]],['Nifty trend',['Up','Range','Down'][rn.trend]],['Price vs day average',rb.vw?'Below':'Above'],['Structure break',['Up','None','Down'][rb.bos]],['Liquidity sweep',['Lows','None','Highs'][rb.sw]]]},
+{say:`I double-checked every detail from the other agents. My trust level is ${tr}%. ${a[3].f.length?'I found '+a[3].f.length+' warning(s) below.':'I found no problems.'}`,rows:[['Trust level',tr+'%'],['Warnings',a[3].f.length]],list:a[3].f},
+{say:`FII ${cr(d.fii)} in the cash market${d.fut!=null?' and hold '+d.fut+'% long in index futures':''}. DII ${cr(d.dii)}. FII stance: ${a[4].l.toLowerCase()}.`,rows:[['FII cash',d.fii==null?'–':fmt(d.fii)+' Cr'],['DII cash',d.dii==null?'–':fmt(d.dii)+' Cr'],['FII futures long',d.fut==null?'–':d.fut+'%']]},
+{say:`After mixing chart, FII, market and news, and adjusting for trust, my score is ${a[5].s}. That points to: ${a[5].l}.`,rows:[['Final score',a[5].s],['Buy side above','+20'],['Sell side below','−20']]},
+{say:rb.mv===undefined?'':`The last big move was ${mv}. ${r.fin.kind==='Trap'?'It looks like bait: late buyers or sellers may get trapped. I would wait for confirmation.':r.fin.kind==='Correction'?'This looks like a healthy pullback inside the trend.':'There is not enough proof for a trap or a correction.'}`,rows:[['Last move',mv],['Volume on move',rb.vol?'Weak':'Strong'],['Back inside old range',rb.back?'No':'Yes'],['Pullback depth',['Under 50%','50–70%','Over 70%'][rb.ret]],['Trap score',ts+'/100']]}]}
+const $=id=>document.getElementById(id),cl=(x,a=-100,b=100)=>Math.max(a,Math.min(b,x)),esc=s=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+const TABS=[['desk','◉','Desk'],['agents','✦','Agents'],['chart','▤','Chart'],['flow','⇅','Flow'],['news','☰','News'],['protect','⛨','Protect']];
+const IDX=[['nifty','Nifty 50'],['bank','Bank Nifty'],['sensex','Sensex'],['fin','Fin Nifty'],['mid','Midcap Nifty']];
+const ST={index:localStorage.getItem('ix')||'bank',tab:'desk',d:null,r:null,ex:null,fresh:false,next:0,lines:[]};
+const fmt=(x,n=0)=>x==null||isNaN(x)?'–':Number(x).toLocaleString('en-IN',{maximumFractionDigits:n});
+const chg=c=>{const l=c.at(-1),p=[...c].reverse().find(x=>x.t.slice(0,10)!==l.t.slice(0,10));return p?(l.c/p.c-1)*100:0};
+const kc=x=>x>0?'bull':x<0?'bear':'neu',nm=()=>IDX.find(x=>x[0]===ST.index)[1],COL={bull:'#2EE59D',bear:'#FF5C7A',neu:'#8A97B5',trap:'#F5C451'};
+const bar=s=>`<div class="bar"><i style="${s>=0?'left':'right'}:50%;width:${Math.abs(s)/2}%;background:var(--${s>=0?'bull':'bear'})"></i></div>`;
+const gauge=v=>`<svg viewBox="0 0 200 112" class="gauge"><defs><linearGradient id="gg"><stop offset="0" stop-color="#FF5C7A"/><stop offset=".5" stop-color="#F5C451"/><stop offset="1" stop-color="#2EE59D"/></linearGradient></defs><path d="M10 100A90 90 0 0 1 190 100" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round"/><g transform="rotate(${cl(v/60,-1,1)*90} 100 100)"><path d="M100 100L100 30" stroke="#EAF0FF" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="#EAF0FF"/><text x="10" y="112" fill="#8A97B5" font-size="9">SELL</text><text x="190" y="112" fill="#8A97B5" font-size="9" text-anchor="end">BUY</text></svg>`;
+function reactor(r){const cx=160,cy=150,R=100,f=r.fin;let s='<svg viewBox="0 0 320 300" class="rx"><circle class="ring" cx="160" cy="150" r="132"/>',n='';
+r.ag.forEach((a,i)=>{const t=-Math.PI/2+i*2*Math.PI/7,x=cx+R*Math.cos(t),y=cy+R*Math.sin(t),c=COL[a.c];s+=`<line class="flow" x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="${c}"/>`;
+n+=`<g class="node" data-a="${i}" style="animation-delay:${i*.25}s"><circle cx="${x}" cy="${y}" r="24" fill="#0B1224" stroke="${c}" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="${c}" font-weight="800" font-size="15">${i+1}</text><text x="${x}" y="${y+40}" text-anchor="middle" fill="#8A97B5" font-size="10">${SN[i]}</text></g>`});
+const w=f.c==='bull'?'BUY':f.c==='bear'?'SELL':'WAIT',c=COL[f.c];
+return s+`<g class="core"><circle cx="160" cy="150" r="38" fill="#0B1224" stroke="${c}" stroke-width="3"/><circle cx="160" cy="150" r="30" fill="${c}" opacity=".18"/><text x="160" y="156" text-anchor="middle" fill="${c}" font-weight="800" font-size="19">${w}</text></g>`+n+'</svg>'}
+function chartSvg(c,d){const s=c.slice(-70),W=700,H=300,hi=Math.max(...s.map(x=>x.h)),lo=Math.min(...s.map(x=>x.l)),P=(hi-lo)*.08||1,y=v=>H-(v-lo+P)/(hi-lo+2*P)*H,bw=W/s.length;
+const day=c.filter(x=>x.t.slice(0,10)===c.at(-1).t.slice(0,10)),avg=day.reduce((a,x)=>a+(x.h+x.l+x.c)/3,0)/day.length;let g='';
+s.forEach((x,i)=>{const col=x.c>=x.o?'#2EE59D':'#FF5C7A',cx=i*bw+bw/2;g+=`<line x1="${cx}" x2="${cx}" y1="${y(x.h)}" y2="${y(x.l)}" stroke="${col}"/><rect x="${cx-bw*.33}" y="${y(Math.max(x.o,x.c))}" width="${bw*.66}" height="${Math.max(1,Math.abs(y(x.o)-y(x.c)))}" fill="${col}"/>`});
+const ln=(v,t,col)=>v>=lo&&v<=hi?`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-dasharray="5 4"/><text x="${W-4}" y="${y(v)-4}" text-anchor="end" fill="${col}" font-size="11">${t} ${fmt(v)}</text>`:'';
+return `<svg viewBox="0 0 ${W} ${H}" class="cs">${g}${ln(avg,'Day avg','#F5C451')}${ln(d.callWall,'Call wall','#FF5C7A')}${ln(d.putWall,'Put wall','#2EE59D')}</svg>`}
+// ---- capital protection ----
+const PR=()=>{try{return JSON.parse(localStorage.getItem('pr'))||{}}catch{return{}}},DK=()=>new Date().toISOString().slice(0,10);
+function lockInfo(){const p=PR(),tr=(p.log||{})[DK()]||[],cap=+p.cap||0,lim=cap*(+p.dl||3)/100,pnl=tr.reduce((a,b)=>a+b,0);
+if(tr.length>=3)return{lock:true,why:'You already took 3 trades today: stop for the day',tr,pnl,lim};if(cap&&pnl<=-lim)return{lock:true,why:'Daily loss limit reached: stop trading today',tr,pnl,lim};return{lock:false,tr,pnl,lim}}
+function ist(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false,weekday:'short'}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;return{m:+g('hour')*60+ +g('minute'),wd:g('weekday')}}
+function gate(){const{d,r}=ST,t=ist(),R=[],tr=+((r.ag[3].x.match(/(\d+)%/)||[])[1]||0),L=lockInfo(),cl_=['Sat','Sun'].includes(t.wd)||t.m<555||t.m>930;
+if(cl_)R.push(['Market is closed: this is the last session’s picture','i']);else{if(t.m<570)R.push(['First 15 minutes are noisy: wait for the range to form','w']);if(t.m>885)R.push(['After 2:45 PM entries have little time to work','w'])}
+if(d.vix>20)R.push(['VIX above 20: option premiums are expensive and moves are wild','w']);if(tr<60)R.push(['Agent details are doubtful (trust '+tr+'%): skip the trade','d']);
+if(r.fin.c==='neu')R.push(['Agents see no clear side: no trade is also a position','w']);if(r.fin.kind==='Trap')R.push(['Possible trap move: wait for confirmation','w']);if(L.lock)R.push([L.why,'d']);
+const dn=R.some(x=>x[1]==='d'),w=R.filter(x=>x[1]==='w').length;
+const o=cl_&&!dn?['cl','Market closed']:dn?['red','Stay out today']:w>=2?['amb','Trade small or wait']:['grn','Conditions look fine: use your stop-loss'];return{lvl:o[0],txt:o[1],R}}
+// ---- views ----
+const V={
+desk(){const{d,r}=ST,f=r.fin,ch=chg(d.sel),last=d.sel.at(-1).c,G=gate(),T=(l,v,s,c)=>`<div class="card stat"><div class="lbl">${l}</div><b class="${c||''}">${v}</b><small>${s||''}</small></div>`,
+H=(l,s)=>`<span class="${s}"><i></i>${l}</span>`,wr=d.warn.length;
+return `<div class="card gate ${G.lvl}"><div class="lbl">Safety gate</div><div class="gt">${G.txt}</div>${G.R.length?'<ul>'+G.R.map(x=>'<li>'+esc(x[0])+'</li>').join('')+'</ul>':''}</div>
+<div class="g hero"><div class="card"><div class="lbl">${nm()} · 5-min</div><div class="px">${fmt(last,2)}<small class="${kc(ch)}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</small></div>${gauge(r.tot)}<div class="verdict ${f.c}">${f.call}</div><div class="sm">${f.conf?'Confidence '+f.conf+'% · ':''}${f.kind} · ${f.fii}</div><p class="m" style="text-align:center;margin-top:8px">${f.note}</p></div>
+<div class="card"><div class="lbl">Engine room · tap an agent</div>${reactor(r)}<div class="hp">${H(wr?'Chart: free delayed':'Chart: '+d.src,wr?'w':'')}${H('NSE market',d.adv!=null?'':'x')}${H('FII data',d.fii!=null?'':'x')}${H('Option chain',d.pcr!=null?'':'w')}${H('News '+d.news.length,d.news.length?'':'x')}</div><div class="con" id="con">${conHTML(ST.fresh?0:undefined)}</div></div></div>
+<div class="g2 g3">${T('India VIX',fmt(d.vix,2),'fear gauge')}${T('PCR',d.pcr??'–','>1.2 bullish, <0.7 bearish',d.pcr>1.2?'bull':d.pcr<.7?'bear':'')}${T('FII cash',fmt(d.fii)+' Cr','net today',kc(d.fii))}${T('DII cash',fmt(d.dii)+' Cr','net today',kc(d.dii))}${T('Advances : Declines',fmt(d.adv)+' : '+fmt(d.dec),'Nifty 50')}${T('Big 5 banks',(d.bavg??0).toFixed(2)+'%','average move',kc(d.bavg))}</div>`},
+agents(){return ST.r.ag.map((a,i)=>`<div class="card ag" data-a="${i}" style="animation-delay:${i*70}ms"><span class="num">${i+1}</span><h3>${a.t}</h3><div class="${a.c}" style="font-weight:800">${a.l} (${a.s>0?'+':''}${a.s})</div>${bar(a.s)}<div class="say" style="font-size:14px">${esc(ST.ex[i].say)}</div><div class="tap">Tap for full details →</div></div>`).join('')},
+chart(){const{d}=ST,r=read(d.sel),rn=read(d.nifty),T=['Higher highs, higher lows','Range / unclear','Lower highs, lower lows'],B=['Break up','None','Break down'],S=['Swept lows','None','Swept highs'],C=(l,v,c)=>`<div class="card stat"><div class="lbl">${l}</div><b class="${c}" style="font-size:16px">${v}</b></div>`;
+return `<div class="card"><div class="lbl" style="margin-bottom:8px">${nm()} · last 70 candles (5-min)</div>${chartSvg(d.sel,d)}<p class="m" style="margin-top:8px">Yellow = day average. Red and green dashed lines = option call and put walls.</p></div><div class="g2 g3">${C(nm()+' trend',T[r.trend],['bull','neu','bear'][r.trend])}${C('Nifty trend',T[rn.trend],['bull','neu','bear'][rn.trend])}${C('Price vs day average',r.vw?'Below':'Above',r.vw?'bear':'bull')}${C('Structure break',B[r.bos],['bull','neu','bear'][r.bos])}${C('Liquidity sweep',S[r.sw],['bull','neu','bear'][r.sw])}</div>`},
+flow(){const{d}=ST,tot=(d.adv||0)+(d.dec||0),a=tot?d.adv/tot*100:50,W=v=>Math.min(Math.abs(v||0)/4000,1)*50,sp=d.sel.at(-1).c,L=(l,v,c,s)=>`<div class="card stat"><div class="lbl">${l}</div><b class="${c}">${v==null?'–':fmt(v)}</b><small>${s||''}</small></div>`;
+const fb=(l,v)=>`<div style="margin:12px 0"><div style="display:flex;justify-content:space-between"><span>${l}</span><b class="${kc(v)}">${fmt(v)} Cr</b></div><div class="bar"><i style="${v>=0?'left':'right'}:50%;width:${W(v)}%;background:var(--${v>=0?'bull':'bear'})"></i></div></div>`;
+return `<div class="card"><div class="lbl">Institutional money (cash market)</div>${fb('FII',d.fii)}${fb('DII',d.dii)}</div><div class="card"><div class="lbl">FII index futures: long share</div><div class="big2 ${d.fut>55?'bull':d.fut<45?'bear':'neu'}">${d.fut??'–'}%</div><div class="bar"><i style="left:0;width:${d.fut||0}%;background:linear-gradient(90deg,var(--bear),var(--bull))"></i></div><p class="m">Above 50% means FII holds more long than short index futures.</p></div>
+<div class="card"><div class="lbl">Market breadth (Nifty 50)</div><div style="display:flex;height:14px;border-radius:8px;overflow:hidden;margin:10px 0"><i style="width:${a}%;background:var(--bull)"></i><i style="width:${100-a}%;background:var(--bear)"></i></div><div style="display:flex;justify-content:space-between"><b class="bull">${fmt(d.adv)} up</b><b class="bear">${fmt(d.dec)} down</b></div></div>`+(d.callWall==null&&d.putWall==null?`<div class="card"><b>No option walls for ${nm()}</b><p class="m">NSE option chains cover Nifty 50, Bank Nifty, Fin Nifty and Midcap Nifty, not Sensex.</p></div>`:`<div class="g2 g3">${L('Resistance (call wall)',d.callWall,'bear',d.callWall>sp?fmt(d.callWall-sp)+' pts above price':'price is above it')}${L('Support (put wall)',d.putWall,'bull',sp>d.putWall?fmt(sp-d.putWall)+' pts below price':'price is below it')}${L('PCR',d.pcr,d.pcr>1.2?'bull':d.pcr<.7?'bear':'','>1.2 bullish, <0.7 bearish')}</div>`)},
+news(){const{d}=ST,t=h=>{const l=h.toLowerCase(),b=BULL.some(w=>l.includes(w)),r=BEAR.some(w=>l.includes(w));return b&&!r?['BULL','bull']:r&&!b?['BEAR','bear']:['NEWS','neu']};
+return `<div class="card"><div class="lbl">Latest headlines</div>${d.news.length?d.news.map(h=>{const g=t(h);return `<div class="nw"><span class="tag ${g[1]}">${g[0]}</span><span>${esc(h)}</span></div>`}).join(''):'<p class="m">No headlines right now.</p>'}</div>`},
+protect(){const p=PR(),L=lockInfo(),cap=+p.cap||0,risk=cap*(+p.rk||1)/100,per=(+p.en||0)-(+p.sl||0),qty=per>0?Math.floor(risk/per):0,lots=+p.lot?Math.floor(qty/+p.lot):0,I=(k,l,ph)=>`<label>${l}<input data-p="${k}" inputmode="decimal" value="${p[k]??''}" placeholder="${ph||''}"></label>`;
+return `<div class="card gate ${L.lock?'red':'grn'}"><div class="lbl">Today’s discipline</div><div class="gt">${L.lock?'STOP TRADING TODAY':'You can trade, within limits'}</div><p class="m">${L.lock?esc(L.why):'Trades today: '+L.tr.length+' of 3 · P&L: ₹'+fmt(L.pnl)+(cap?' · loss limit ₹'+fmt(L.lim):'')}</p><div class="fld" style="margin-top:10px"><label>Add a trade result (₹, loss as −)<input id="tl" inputmode="decimal" placeholder="-1500 or 2000"></label><button class="btn" id="ta" style="margin-top:20px">Add trade</button></div>${L.tr.length?`<p class="m" style="margin-top:8px">${L.tr.map(x=>'<span class="'+kc(x)+'">'+fmt(x)+'</span>').join(' · ')} <a href="#" id="tc" style="color:var(--acc2)">clear today</a></p>`:''}</div>
+<div class="card"><div class="lbl">Position size: how much can I risk?</div><div class="fld">${I('cap','Capital (₹)','100000')}${I('rk','Risk per trade (%)','1')}${I('dl','Daily loss limit (%)','3')}${I('lot','Lot size','your index lot size')}${I('en','Entry price (premium)','')}${I('sl','Stop-loss price (premium)','')}</div>
+<div style="margin-top:12px" class="g2"><div class="stat"><div class="lbl">Max loss on this trade</div><b class="bear">₹${fmt(risk)}</b></div><div class="stat"><div class="lbl">Quantity / lots</div><b>${qty?fmt(qty)+' / '+(lots||'–'):'–'}</b></div></div><p class="m" style="margin-top:8px">Fill capital, entry and stop-loss. If the stop-loss is hit, you lose about the “max loss”, not more. Lot size changes from time to time: check it on your broker.</p></div>
+<div class="card"><div class="lbl">7 rules that protect capital</div><ol class="ru" style="margin-top:8px"><li><b>Risk 1–2% of capital</b> on one trade, never more.</li><li><b>Set the stop-loss before you enter.</b> No stop-loss, no trade.</li><li><b>Maximum 3 trades a day.</b> Quality over quantity.</li><li><b>Stop at the daily loss limit.</b> Revenge trading is how accounts die.</li><li><b>Never average a losing option.</b> Premiums can go to zero.</li><li><b>Skip the first 15 minutes</b> and expiry-day gambles.</li><li><b>No trade when agents disagree</b> or the safety gate is red.</li></ol><p class="m" style="margin-top:10px">This site gives analysis, not investment advice. Trading options can lose money fast.</p></div>`}};
+// ---- explain drawer, console, chrome ----
+const conHTML=n=>ST.lines.slice(0,n).map(l=>`<div class="ln" ${l.i!=null?`data-a="${l.i}"`:''}>${l.x}</div>`).join('');
+function typeLines(){let n=0;const t=setInterval(()=>{const c=$('con');if(++n>ST.lines.length||!c||ST.tab!=='desk'){clearInterval(t);ST.fresh=false;if(c)c.innerHTML=conHTML();return}c.innerHTML=conHTML(n);c.scrollTop=c.scrollHeight},320)}
+function openAgent(i){const a=ST.r.ag[i],e=ST.ex[i],L=e.list||[];$('dr').innerHTML=`<div class="bg" data-x="1"></div><div class="sh"><button class="xx" data-x="1">✕</button><div class="lbl">Agent ${i+1} of 7</div><h2 style="font-size:22px">${a.t}</h2><div class="${a.c}" style="font-weight:800;font-size:18px">${a.l} (${a.s>0?'+':''}${a.s})</div>${bar(a.s)}
+<div class="lbl" style="margin-top:12px">In simple words</div><div class="say">${esc(e.say)}</div><div class="lbl">What I looked at</div><table class="tb">${e.rows.map(x=>`<tr><td>${x[0]}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>${L.length?'<ul class="fl">'+L.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}
+<div class="lbl" style="margin-top:12px">How I work it out</div><p class="m">${HOW[i]}</p><div class="lbl" style="margin-top:12px">What it means for your capital</div><p>${MEANS[i]}</p>
+<div class="pn"><button class="btn s" data-a="${(i+6)%7}">← Previous</button><button class="btn" data-a="${(i+1)%7}">Next agent →</button></div></div>`;$('dr').classList.add('on')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-x]')){$('dr').classList.remove('on');return}const a=e.target.closest('[data-a]');if(a&&ST.r)openAgent(+a.dataset.a);
+if(e.target.id==='ta'){const v=parseFloat($('tl').value);if(!isNaN(v)){const p=PR();p.log=p.log||{};(p.log[DK()]=p.log[DK()]||[]).push(v);localStorage.setItem('pr',JSON.stringify(p));draw(false)}}
+if(e.target.id==='tc'){e.preventDefault();const p=PR();if(p.log)delete p.log[DK()];localStorage.setItem('pr',JSON.stringify(p));draw(false)}});
+document.addEventListener('change',e=>{const k=e.target.dataset.p;if(k){const p=PR();p[k]=e.target.value;localStorage.setItem('pr',JSON.stringify(p));draw(false)}});
+function chrome(){$('idx').innerHTML=IDX.map(([k,n])=>`<button class="chip ${k===ST.index?'on':''}" data-i="${k}">${n}</button>`).join('');
+$('nav').innerHTML=TABS.map(([k,i,n])=>`<button class="${k===ST.tab?'on':''}" data-t="${k}"><b>${i}</b>${n}</button>`).join('');
+$('tick').innerHTML=(ST.d?.idx||[]).map(x=>`<div class="tk"><b>${x.n.replace('NIFTY ','').replace('FINANCIAL SERVICES','FIN SERVICE')}</b>${fmt(x.last,1)} <span class="${kc(x.p)}">${x.p>0?'+':''}${(+x.p).toFixed(2)}%</span></div>`).join('')}
+$('idx').onclick=e=>{const k=e.target.dataset.i;if(k&&k!==ST.index){ST.index=k;localStorage.setItem('ix',k);run()}};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){ST.tab=b.dataset.t;draw(true)}};
+function draw(top){chrome();if(ST.r){const y=window.scrollY;$('view').innerHTML=V[ST.tab]();window.scrollTo(0,top?0:y)}}
+// ---- session ----
+const S=()=>{try{return JSON.parse(localStorage.getItem('sess'))}catch{return null}},today=()=>new Date().toDateString();
+function save(o){localStorage.setItem('sess',JSON.stringify({...o,d:today()}))}
+const h=new URLSearchParams(location.hash.slice(1));if(h.get('token')){save({broker:h.get('broker'),token:h.get('token')});history.replaceState(null,'',location.pathname)}
+const err0=h.get('error');if(err0)history.replaceState(null,'',location.pathname);
+function loginView(msg){$('live').textContent='Not connected';$('tick').innerHTML='';$('idx').innerHTML='';$('nav').innerHTML='';
+$('view').innerHTML=(msg?`<p class="e">${esc(msg)}</p>`:'')+`<div class="card"><div class="verdict" style="text-align:left;font-size:22px">Connect your broker</div><p class="m">Log in once a day. Then the 7 agents run on their own.</p></div><div class="g3">
+<div class="card"><b>Zerodha Kite</b><a class="btn" href="/api/auth?broker=kite">Log in with Kite</a></div><div class="card"><b>Fyers</b><a class="btn" href="/api/auth?broker=fyers">Log in with Fyers</a></div>
+<div class="card"><b>Angel One</b><input id="ac" placeholder="Client code"><input id="ap" type="password" placeholder="MPIN"><input id="at" placeholder="6-digit TOTP" inputmode="numeric"><button class="btn" id="ab">Log in with Angel One</button></div>
+<div class="card"><b>Dhan</b><input id="dc" placeholder="Client ID"><input id="dt" type="password" placeholder="Access token from Dhan"><button class="btn" id="db">Connect Dhan</button></div>
+<div class="card"><b>No broker</b><p class="m">Free delayed chart data.</p><button class="btn s" id="nb">Run without broker</button></div></div>`;
+$('ab').onclick=async()=>{const r=await fetch('/api/auth',{method:'POST',body:JSON.stringify({client:$('ac').value,pin:$('ap').value,totp:$('at').value})}).then(r=>r.json());r.token?(save({broker:'angel',token:r.token}),run()):loginView(r.error)};
+$('db').onclick=()=>{save({broker:'dhan',token:$('dt').value.trim(),client:$('dc').value.trim()});run()};$('nb').onclick=()=>{save({broker:'none'});run()}}
+async function run(){const s=S();if(!s||s.d!==today()&&s.broker!=='dhan')return loginView(err0);
+chrome();$('live').textContent='Agents working…';if(!ST.r)$('view').innerHTML='<div class="sk"></div><div class="sk"></div>';
+try{const d=await fetch('/api/data',{method:'POST',body:JSON.stringify({...s,index:ST.index})}).then(r=>r.json());if(!d.sel)throw new Error(d.errorMessage||'No data');d.selName=nm();
+ST.d=d;ST.r=analyze(d);ST.ex=explain(d,ST.r);ST.next=Date.now()+3e5;
+ST.lines=[{x:`› <b>Engine</b> connected: ${esc(d.src)} · ${nm()} · ${d.sel.length} candles`},{x:`› <b>NSE</b> ${d.adv!=null?'breadth ok':'breadth missing'} · ${d.fii!=null?'FII/DII ok':'FII/DII missing'} · ${d.pcr!=null?'options ok':'no options'}`},...ST.r.ag.map((a,i)=>({i,x:`› <b>Agent ${i+1} · ${a.t}</b> ${esc(ST.ex[i].say.split('. ')[0])}.`})),{x:`› <b>RESULT</b> ${ST.r.fin.call}`}];
+$('live').innerHTML=`<i></i>${esc(d.src)} · next in <b id="cd">5:00</b> · <a href="#" id="lo" style="color:inherit">Log out</a>`;ST.fresh=ST.tab==='desk';draw(false);if(ST.fresh)typeLines();
+$('lo').onclick=e=>{e.preventDefault();localStorage.removeItem('sess');ST.r=null;loginView()}}catch(e){ST.r=null;loginView('Could not load data: '+e.message)}}
+run();setInterval(()=>{if(S())run()},3e5);setInterval(()=>{const c=$('cd');if(c&&ST.next){const t=Math.max(0,Math.round((ST.next-Date.now())/1e3));c.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}},1000);
+</script></body></html>
